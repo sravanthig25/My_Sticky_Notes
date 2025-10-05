@@ -1,0 +1,223 @@
+/* --- Root Variables for Theming --- */
+:root {
+    /* Light Mode Defaults */
+    --background-color: #f4f4f9;
+    --text-color: #333;
+    --header-color: #4a4e69;
+    --button-bg:#bcbccd;
+    --button-hover-bg: pink;
+    --note-bg: #fff;
+    --note-border: #ccc;
+    --note-shadow: rgba(0, 0, 0, 0.1);
+
+    /* Animation Duration */
+    --transition-speed: 0.3s;
+   
+
+    /* --- NOTE BASE COLORS (LIGHT MODE) --- */
+    --note-yellow: #fff8a8; /* Soft Yellow */
+    --note-pink: #ffc9e6;   /* Soft Pink */
+    --note-blue: #a7eaff;   /* Soft Blue */
+    --note-green: #d1ffc9;  /* Soft Green */
+    --note-purple: #e3c9ff; /* Soft Purple */
+    --note-orange: #ffdbb9; /* Soft Orange */
+
+    /* Animation Duration */
+    --transition-speed: 0.3s;
+}
+
+/* Dark Mode Overrides */
+body[data-theme='dark'] {
+    --background-color: #2c333a;
+    --text-color: #e0e0e0;
+    /* ... (other base colors like header, button, etc.) ... */
+    
+    --note-border: #666;
+    --note-shadow: rgba(0, 0, 0, 0.4);
+    --header-color: #c9c9c9;
+    --button-bg: #6b705c;
+    --button-hover-bg: #a5a58d;
+    --note-bg: #444b54;
+    --note-yellow: #a8a370;
+    --note-pink: #a38294;
+    --note-blue: #709da8;
+    --note-green: #83a870;
+    --note-purple: #9470a8;
+    --note-orange: #a88370;
+}
+
+/* --- Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--header-color);
+    color: white;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+/* --- Theme Toggle Button --- */
+#theme-toggle {
+    padding: 8px 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: none;
+    border: 2px solid white;
+    color: white;
+    border-radius: 5px;
+    transition: background-color var(--transition-speed);
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Notes Grid Container --- */
+#notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 40px;
+}
+
+/* --- Individual Note Style (The core "Sticky Note" look) --- */
+.note {
+    /* Make the note appear "lifted" or "sticky" */
+    background-color: var(--note-bg);
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 5px 15px var(--note-shadow);
+    transform: rotate(var(--rotation, 0deg)); /* Add a slight random rotation */
+    transition: box-shadow var(--transition-speed), transform var(--transition-speed);
+    resize: vertical; /* Allow resizing */
+    overflow: hidden;
+}
+
+.note:hover {
+    box-shadow: 8px 8px 20px var(--note-shadow);
+    transform: scale(1.02) rotate(var(--rotation, 0deg)); /* Animation: grow slightly on hover */
+}
+
+/* Note Content (Editable Text Area) */
+.note-content {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    resize: none;
+    outline: none;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+/* Footer for Timestamp/Buttons */
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--note-border);
+}
+
+.note-delete {
+    background: none;
+    border: none;
+    color: red;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--transition-speed);
+}
+
+.note-delete:hover {
+    opacity: 1;
+}
+
+
+/* --- Add Note Button (Fixed Position) --- */
+#add-note-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--button-bg);
+    color: white;
+    font-size: 2.5rem;
+    line-height: 1;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+#add-note-btn:hover {
+    background-color: var(--button-hover-bg);
+    transform: rotate(90deg); /* Animation: Spin on hover */
+}
+/* --- Individual Note Color Modifier Classes --- */
+.note.color-yellow { --note-bg: var(--note-yellow); }
+.note.color-pink   { --note-bg: var(--note-pink); }
+.note.color-blue   { --note-bg: var(--note-blue); }
+.note.color-green  { --note-bg: var(--note-green); }
+.note.color-purple { --note-bg: var(--note-purple); }
+.note.color-orange { --note-bg: var(--note-orange); }
+
+/* --- Style the Color Picker (Optional but recommended) --- */
+.color-picker {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+    justify-content: center; /* Center the dots */
+}
+
+.color-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+
+/* Assign the specific base colors to the dots */
+.color-dot[data-color='yellow'] { background-color: var(--note-yellow); }
+.color-dot[data-color='pink']   { background-color: var(--note-pink); }
+.color-dot[data-color='blue']   { background-color: var(--note-blue); }
+.color-dot[data-color='green']  { background-color: var(--note-green); }
+.color-dot[data-color='purple'] { background-color: var(--note-purple); }
+.color-dot[data-color='orange'] { background-color: var(--note-orange); }
+
+/* Highlight the selected color dot */
+.color-dot.selected {
+    border-color: var(--text-color); /* Use text color for a visible border */
+    transform: scale(1.1);
+}
